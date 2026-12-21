@@ -477,8 +477,9 @@ h3 {
 
 .topbar .contact {
   grid-column: 2;
-  justify-self: start;
+  justify-self: end;
   display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: flex-end;
   gap: .15rem .55rem;
   color: var(--ink-3);
 }
@@ -617,7 +618,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     row-gap: .55rem;
   }
   .topbar .tools-btn { grid-column: 1; }
-  .topbar .contact { grid-column: 1; flex-direction: column; align-items: flex-start; gap: .05rem; }
+  .topbar .contact {
+    grid-column: 1;
+    justify-self: start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .05rem;
+  }
   .topbar .contact .sep { display: none; }
 }
 </style>
