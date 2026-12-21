@@ -469,7 +469,7 @@ h3 {
   vertical-align: .1em;
 }
 
-/* ─────────────────────────  topbar: contact + tools  ───────────────────────── */
+/* ─────────────────────────  topbar: tools  ───────────────────────── */
 .topbar {
   position: relative;
   z-index: 50;
@@ -482,7 +482,7 @@ h3 {
   font-size: .76rem;
 }
 
-.tools-btn, .contact-btn {
+.tools-btn {
   display: inline-flex; align-items: center; gap: .45rem;
   padding: .3rem .1rem;
   cursor: pointer;
@@ -495,33 +495,12 @@ h3 {
   -webkit-tap-highlight-color: transparent;
 }
 .tools-btn  { grid-column: 1; justify-self: start; }
-.contact-btn { grid-column: 2; justify-self: end; }
-.tools-btn:hover, .contact-btn:hover { color: var(--accent-ink); }
-#tools-toggle:checked   + .tools-btn,
-#contact-toggle:checked + .contact-btn { color: var(--accent-ink); }
-#tools-toggle:focus-visible   + .tools-btn,
-#contact-toggle:focus-visible + .contact-btn {
+.tools-btn:hover { color: var(--accent-ink); }
+#tools-toggle:checked + .tools-btn { color: var(--accent-ink); }
+#tools-toggle:focus-visible + .tools-btn {
   outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
 }
-#tools-toggle:checked   + .tools-btn   .chev,
-#contact-toggle:checked + .contact-btn .chev { transform: rotate(225deg) translate(-2px, -2px); }
-
-/* contact details list inside the panel */
-.contact-list {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: end;
-  gap: .5rem .85rem;
-  margin: 0;
-}
-.contact-list dt {
-  text-align: right;
-  font-size: .72rem; font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--ink-3);
-  padding-top: .18rem;
-}
-.contact-list dd { margin: 0; font-size: .84rem; color: var(--ink-2); }
+#tools-toggle:checked + .tools-btn .chev { transform: rotate(225deg) translate(-2px, -2px); }
 
 /* the toggle is a real checkbox so this works with zero JS */
 .vh {
@@ -542,7 +521,7 @@ h3 {
 }
 
 /* panel expands inline across the full card — never overlaps the portrait */
-.tools-panel, .contact-panel {
+.tools-panel {
   grid-column: 1 / -1;
   max-height: 0;
   opacity: 0;
@@ -552,15 +531,14 @@ h3 {
               opacity .3s ease,
               margin-top .42s cubic-bezier(.22,.8,.3,1);
 }
-#tools-toggle:checked ~ .tools-panel,
-#contact-toggle:checked ~ .contact-panel {
+#tools-toggle:checked ~ .tools-panel {
   max-height: 48rem;
   opacity: 1;
   margin-top: 1rem;
 }
 #tools-toggle:checked ~ .tools-panel { max-height: 90rem; }
 
-.tools-panel .inner, .contact-panel .inner {
+.tools-panel .inner {
   padding: .95rem 1rem 1rem;
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -650,6 +628,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .btn-line { color: var(--accent-ink); }
 .btn-line:hover { background-color: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
 
+.phone {
+  margin: .8rem 0 0;
+  text-align: center;
+  font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
+  font-size: .82rem;
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.phone a { color: var(--ink-2); background-image: none; }
+.phone a:hover { color: var(--accent-ink); }
+
 /* ─────────────────────────  closing  ───────────────────────── */
 .closing {
   margin-top: 3rem;
@@ -732,7 +721,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .content > h2:first-of-type { margin-top: 2.5rem; }
 }
 /* only stick when the rail fits on screen */
-@media (min-width: 64rem) and (min-height: 46rem) {
+@media (min-width: 64rem) and (min-height: 48rem) {
   .rail { position: sticky; top: 2rem; }
 }
 
@@ -753,9 +742,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     grid-template-columns: 1fr;
     row-gap: .55rem;
   }
-  .topbar .tools-btn, .topbar .contact-btn { grid-column: 1; justify-self: start; }
-  .contact-list { justify-content: start; }
-  .contact-list dt { text-align: left; }
+  .topbar .tools-btn { grid-column: 1; justify-self: start; }
 }
 </style>
 </head>
@@ -765,8 +752,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   <header class="topbar">
     <input type="checkbox" id="tools-toggle" class="vh">
     <label class="tools-btn" for="tools-toggle">Tools <span class="chev" aria-hidden="true"></span></label>
-    <input type="checkbox" id="contact-toggle" class="vh">
-    <label class="contact-btn" for="contact-toggle">Contact Details <span class="chev" aria-hidden="true"></span></label>
     <div class="tools-panel">
       <div class="inner">
         <div class="sgroup">
@@ -841,18 +826,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
         </div>
       </div>
     </div>
-    <div class="contact-panel">
-      <div class="inner">
-        <dl class="contact-list">
-          <dt>Phone</dt>
-          <dd><a href="tel:+966549382983">+966 54 938 2983</a></dd>
-          <dt>Email</dt>
-          <dd><a href="mailto:mjaziib.ali@gmail.com">mjaziib.ali@gmail.com</a></dd>
-          <dt>LinkedIn</dt>
-          <dd><a href="https://www.linkedin.com/in/jazib96">linkedin.com/in/jazib96</a></dd>
-        </dl>
-      </div>
-    </div>
   </header>
 
 <main class="layout">
@@ -875,6 +848,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com">Email</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
     </p>
+    <p class="phone"><a href="tel:+966549382983">+966 54 938 2983</a></p>
   </header>
 
   <div class="stats">
@@ -1013,6 +987,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com">Email</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
     </p>
+    <p class="phone"><a href="tel:+966549382983">+966 54 938 2983</a></p>
     <p class="updated">Last updated <time datetime="2026-12">December 2026</time></p>
   </footer>
 
