@@ -475,32 +475,7 @@ h3 {
   font-size: .76rem;
 }
 
-.topbar .contact {
-  grid-column: 2;
-  justify-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: .14rem;
-  text-align: right;
-  color: var(--ink-3);
-}
-/* each link sits on its own line, so the dot separators are redundant */
-.topbar .contact .sep { display: none; }
-.topbar .contact a { font-size: .76rem; padding-bottom: 1px; }
-
-/* the toggle is a real checkbox so this works with zero JS */
-.vh {
-  position: absolute;
-  width: 1px; height: 1px;
-  opacity: 0;
-  margin: 0;
-  pointer-events: none;
-}
-
-.tools-btn {
-  grid-column: 1;
-  justify-self: start;
+.tools-btn, .contact-btn {
   display: inline-flex; align-items: center; gap: .45rem;
   padding: .3rem .1rem;
   cursor: pointer;
@@ -512,9 +487,44 @@ h3 {
   transition: color .2s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.tools-btn:hover { color: var(--accent-ink); }
-.vh:checked + .tools-btn { color: var(--accent-ink); }
-.vh:focus-visible + .tools-btn { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.tools-btn  { grid-column: 1; justify-self: start; }
+.contact-btn { grid-column: 2; justify-self: end; }
+.tools-btn:hover, .contact-btn:hover { color: var(--accent-ink); }
+#tools-toggle:checked   + .tools-btn,
+#contact-toggle:checked + .contact-btn { color: var(--accent-ink); }
+#tools-toggle:focus-visible   + .tools-btn,
+#contact-toggle:focus-visible + .contact-btn {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+#tools-toggle:checked   + .tools-btn   .chev,
+#contact-toggle:checked + .contact-btn .chev { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* contact details list inside the panel */
+.contact-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  gap: .5rem .85rem;
+  margin: 0;
+}
+.contact-list dt {
+  text-align: right;
+  font-size: .66rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: .18rem;
+}
+.contact-list dd { margin: 0; font-size: .84rem; color: var(--ink-2); }
+
+/* the toggle is a real checkbox so this works with zero JS */
+.vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
 
 .chev {
   width: 7px; height: 7px;
@@ -523,10 +533,9 @@ h3 {
   transform: rotate(45deg) translate(-1px, -2px);
   transition: transform .32s cubic-bezier(.22,.8,.3,1);
 }
-.vh:checked + .tools-btn .chev { transform: rotate(225deg) translate(-2px, -2px); }
 
 /* panel expands inline across the full card — never overlaps the portrait */
-.tools-panel {
+.tools-panel, .contact-panel {
   grid-column: 1 / -1;
   max-height: 0;
   opacity: 0;
@@ -536,13 +545,14 @@ h3 {
               opacity .3s ease,
               margin-top .42s cubic-bezier(.22,.8,.3,1);
 }
-.vh:checked ~ .tools-panel {
+#tools-toggle:checked ~ .tools-panel,
+#contact-toggle:checked ~ .contact-panel {
   max-height: 18rem;
   opacity: 1;
   margin-top: 1rem;
 }
 
-.tools-panel .inner {
+.tools-panel .inner, .contact-panel .inner {
   padding: .95rem 1rem 1rem;
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -620,14 +630,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     grid-template-columns: 1fr;
     row-gap: .55rem;
   }
-  .topbar .tools-btn { grid-column: 1; }
-  .topbar .contact {
-    grid-column: 1;
-    justify-self: start;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .05rem;
-  }
+  .topbar .tools-btn, .topbar .contact-btn { grid-column: 1; justify-self: start; }
+  .contact-list { justify-content: start; }
+  .contact-list dt { text-align: left; }
 }
 </style>
 </head>
@@ -637,13 +642,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   <header class="topbar">
     <input type="checkbox" id="tools-toggle" class="vh">
     <label class="tools-btn" for="tools-toggle">Tools <span class="chev" aria-hidden="true"></span></label>
-    <div class="contact">
-      <a href="tel:+966549382983">+966 54 938 2983</a>
-      <span class="sep">·</span>
-      <a href="mailto:mjaziib.ali@gmail.com">mjaziib.ali@gmail.com</a>
-      <span class="sep">·</span>
-      <a href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
-    </div>
+    <input type="checkbox" id="contact-toggle" class="vh">
+    <label class="contact-btn" for="contact-toggle">Contact Details <span class="chev" aria-hidden="true"></span></label>
     <div class="tools-panel">
       <div class="inner">
         <ul class="chips">
@@ -662,6 +662,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
           <li class="chip">Gemini</li>
           <li class="chip">Lovable</li>
         </ul>
+      </div>
+    </div>
+    <div class="contact-panel">
+      <div class="inner">
+        <dl class="contact-list">
+          <dt>Phone</dt>
+          <dd><a href="tel:+966549382983">+966 54 938 2983</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:mjaziib.ali@gmail.com">mjaziib.ali@gmail.com</a></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/jazib96">linkedin.com/in/jazib96</a></dd>
+        </dl>
       </div>
     </div>
   </header>
