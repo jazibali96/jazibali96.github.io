@@ -650,6 +650,29 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .btn-line { color: var(--accent-ink); }
 .btn-line:hover { background-color: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
 
+/* ─────────────────────────  closing  ───────────────────────── */
+.closing {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule-2);
+  text-align: center;
+}
+.closing-line {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.closing .actions { margin-top: 1.25rem; }
+.updated {
+  margin: 1.9rem 0 0;
+  font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
+  font-size: .7rem;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+}
+
 /* ─────────────────────────  entrance  ───────────────────────── */
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
@@ -983,6 +1006,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <span class="c-meta">McKinsey &amp; Company · Dec 2022</span>
     </li>
   </ul>
+
+  <footer class="closing">
+    <p class="closing-line">Open to operations and process roles in Riyadh.</p>
+    <p class="actions">
+      <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com">Email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
+    </p>
+    <p class="updated">Last updated <time datetime="2026-12">December 2026</time></p>
+  </footer>
 
 </div>
 </main>
