@@ -17,11 +17,15 @@ ask me first.
   total. This is why the page makes zero external requests.
 - preview.jpg — the only real image file. It is the 1200x630 card shown when the
   link is shared on LinkedIn or WhatsApp. It has to be a real file because link
-  scrapers cannot read base64.
+  scrapers cannot read base64. It repeats the name, kicker and portrait from the
+  top of the page, so if any of those change it must be regenerated or the
+  preview will quietly keep showing the old version.
 - README.md, CLAUDE.md, .gitignore — not part of the published page.
 
-Nothing in this repo is generated. Every file is hand-written and safe to edit
-directly. Do not create a build or dist directory.
+Every file except preview.jpg is hand-written and safe to edit directly.
+preview.jpg is the one generated file: it was produced by rendering a throwaway
+HTML card in headless Chrome at 1200x630 and converting it with sips, so it
+cannot be edited by hand. Do not create a build or dist directory.
 
 ## Deployment
 The site publishes automatically from the `main` branch via GitHub Pages.
