@@ -48,6 +48,8 @@
   --ring:      rgba(255, 250, 242, 0.14);
   --tool-bg:   rgba(255, 250, 242, 0.04);
   --grain:     .06;
+  --btn-bg:    #e8a765;
+  --btn-ink:   #14120f;
   
 }
 
@@ -74,6 +76,8 @@
   --ring:      rgba(255, 252, 247, 0.9);
   --tool-bg:   rgba(255, 252, 247, 0.6);
   --grain:     .04;
+  --btn-bg:    #8f4a27;
+  --btn-ink:   #fffaf3;
 }
 
 :root[data-theme="dark"] {
@@ -97,6 +101,8 @@
   --ring:      rgba(255, 250, 242, 0.14);
   --tool-bg:   rgba(255, 250, 242, 0.04);
   --grain:     .06;
+  --btn-bg:    #e8a765;
+  --btn-ink:   #14120f;
   
 }
 * { box-sizing: border-box; }
@@ -618,6 +624,32 @@ a {
 a:hover { background-size: 100% 2px; color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
+/* ─────────────────────────  contact buttons  ───────────────────────── */
+.actions {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: .6rem;
+  margin: 1.35rem 0 0;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 7.5rem;
+  padding: .62rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background-image: none;
+  font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
+  font-size: .82rem; font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { border-radius: 999px; }
+.btn-solid { background-color: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
+.btn-solid:hover { background-color: var(--accent-ink); border-color: var(--accent-ink); color: var(--btn-ink); }
+.btn-line { color: var(--accent-ink); }
+.btn-line:hover { background-color: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
+
 /* ─────────────────────────  entrance  ───────────────────────── */
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
@@ -626,6 +658,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .hero h1      { animation: rise .65s cubic-bezier(.22,.8,.3,1) .08s both; }
 .hero .kicker { animation: rise .65s cubic-bezier(.22,.8,.3,1) .14s both; }
 .hero .status { animation: rise .65s cubic-bezier(.22,.8,.3,1) .19s both; }
+.hero .actions { animation: rise .65s cubic-bezier(.22,.8,.3,1) .22s both; }
 .bio          { animation: rise .65s cubic-bezier(.22,.8,.3,1) .2s both; }
 .stats        { animation: rise .65s cubic-bezier(.22,.8,.3,1) .26s both; }
 .xp-head      { animation: rise .65s cubic-bezier(.22,.8,.3,1) .32s both; }
@@ -814,6 +847,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <span class="badge">Transferable Iqama</span>
       <span class="status-sep" aria-hidden="true">·</span>
       <span class="status-note">3+ years of Saudi work experience</span>
+    </p>
+    <p class="actions">
+      <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com">Email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
     </p>
   </header>
 
