@@ -478,13 +478,16 @@ h3 {
 .topbar .contact {
   grid-column: 2;
   justify-self: end;
-  display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: flex-end;
-  gap: .15rem .55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .14rem;
+  text-align: right;
   color: var(--ink-3);
 }
+/* each link sits on its own line, so the dot separators are redundant */
+.topbar .contact .sep { display: none; }
 .topbar .contact a { font-size: .76rem; padding-bottom: 1px; }
-.topbar .contact .sep { opacity: .35; }
 
 /* the toggle is a real checkbox so this works with zero JS */
 .vh {
@@ -625,7 +628,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     align-items: flex-start;
     gap: .05rem;
   }
-  .topbar .contact .sep { display: none; }
 }
 </style>
 </head>
