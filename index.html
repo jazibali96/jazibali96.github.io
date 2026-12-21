@@ -568,7 +568,25 @@ h3 {
   letter-spacing: .03em;
   color: var(--accent-ink);
 }
-.sg-text { margin: 0; font-size: .85rem; line-height: 1.62; color: var(--ink-2); }
+.sg-list { list-style: none; margin: 0; padding: 0; }
+.sg-list li {
+  position: relative;
+  padding-left: 1.05rem;
+  margin-bottom: .2rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.sg-list li:last-child { margin-bottom: 0; }
+.sg-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px; top: .66em;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .6;
+}
 
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .chip {
@@ -660,19 +678,48 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <div class="inner">
         <div class="sgroup">
           <div class="sg-label">Operational Excellence and Automation</div>
-          <p class="sg-text">Process mapping and reengineering, continuous improvement, SOP development, end-to-end workflow automation, KPI reporting, change management, AI-assisted prototyping.</p>
+          <ul class="sg-list">
+            <li>Process mapping and reengineering</li>
+            <li>Continuous improvement</li>
+            <li>SOP development</li>
+            <li>End-to-end workflow automation</li>
+            <li>KPI reporting</li>
+            <li>Change management</li>
+            <li>AI-assisted prototyping</li>
+          </ul>
         </div>
         <div class="sgroup">
           <div class="sg-label">Planning</div>
-          <p class="sg-text">S&amp;OP, demand forecasting, inventory replenishment, materials and import scheduling, cash-flow planning.</p>
+          <ul class="sg-list">
+            <li>S&amp;OP</li>
+            <li>Demand forecasting</li>
+            <li>Inventory replenishment</li>
+            <li>Materials and import scheduling</li>
+            <li>Cash-flow planning</li>
+          </ul>
         </div>
         <div class="sgroup">
           <div class="sg-label">Project and Agile Delivery</div>
-          <p class="sg-text">Scope and requirements definition, backlog prioritization, stakeholder coordination, cutover and system migration.</p>
+          <ul class="sg-list">
+            <li>Scope and requirements definition</li>
+            <li>Backlog prioritization</li>
+            <li>Stakeholder coordination</li>
+            <li>Cutover and system migration</li>
+          </ul>
         </div>
         <div class="sgroup">
           <div class="sg-label">Procurement and Trade Compliance</div>
-          <p class="sg-text">Strategic sourcing, vendor negotiation and performance management, purchase order processing, import and export documentation, ZATCA e-invoicing (Fatoora), SABER, Fasah, Incoterms (FOB, CPT, FCA), trade-finance instruments (L/C, T/T, CAD).</p>
+          <ul class="sg-list">
+            <li>Strategic sourcing</li>
+            <li>Vendor negotiation and performance management</li>
+            <li>Purchase order processing</li>
+            <li>Import and export documentation</li>
+            <li>ZATCA e-invoicing (Fatoora)</li>
+            <li>SABER</li>
+            <li>Fasah</li>
+            <li>Incoterms (FOB, CPT, FCA)</li>
+            <li>Trade-finance instruments (L/C, T/T, CAD)</li>
+          </ul>
         </div>
         <div class="sgroup">
           <div class="sg-label">Systems and Tools</div>
