@@ -7,8 +7,10 @@ Personal site for **Muhammad Jazib Ali** — operational excellence and supply c
 ## What it is
 
 A single-page professional profile: short intro, headline figures, experience
-timeline with role progressions, certifications, and a collapsible list of tools
-and systems.
+timeline with role progressions, certifications, and two collapsible panels in
+the header for skills/tools and contact details. The panels are CSS-only —
+a hidden checkbox plus a `<label>`, opened by `#tools-toggle:checked ~ .tools-panel`.
+No `<details>` element and no JavaScript anywhere on the page.
 
 ## How it's built
 
@@ -21,9 +23,12 @@ makes no external requests and works offline.
 | `index.html` | The site |
 | `preview.jpg` | 1200×630 card shown when the link is shared (Open Graph) |
 
-Dark by default for every visitor, with a light palette available to anyone whose
-browser requests it. Responsive down to phone width, and respects
-`prefers-reduced-motion`.
+Dark for every visitor. A light palette is defined under
+`:root[data-theme="light"]`, but nothing on this page sets that attribute — there
+is no `prefers-color-scheme` rule and no JavaScript — so it never activates here.
+It exists for embeddings that supply their own theme switch.
+
+Responsive down to phone width, and respects `prefers-reduced-motion`.
 
 ## Editing
 
