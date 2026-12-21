@@ -323,10 +323,12 @@ h3 {
   letter-spacing: -0.012em;
   line-height: 1.35;
 }
-h3 .at {
-  font-weight: 400;
-  font-style: italic;
-  color: var(--teal);
+.org {
+  margin-top: .12rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.006em;
+  color: var(--ink);
 }
 .place {
   font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
@@ -335,11 +337,24 @@ h3 .at {
   letter-spacing: .02em;
 }
 
-.blurb {
-  margin: .5rem 0 0;
-  font-size: .96rem;
-  line-height: 1.68;
+.points { list-style: none; margin: .7rem 0 0; padding: 0; }
+.points li {
+  position: relative;
+  padding-left: 1.05rem;
+  margin-bottom: .42rem;
+  font-size: .95rem;
+  line-height: 1.62;
   color: var(--ink-2);
+}
+.points li:last-child { margin-bottom: 0; }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 1px; top: .68em;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .6;
 }
 
 /* nested role progression under Aajil */
@@ -678,18 +693,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
     <li class="now">
       <div class="when">Dec 2024 — Present</div>
-      <h3>Process Improvement Specialist <span class="at">· Aajil</span></h3>
+      <h3>Process Improvement Specialist</h3>
+      <div class="org">Aajil</div>
       <div class="place">Riyadh, Saudi Arabia — construction fintech: Sharia-compliant trade financing for construction SMEs</div>
-      <p class="blurb">
-        Own procure-to-pay for 800+ Construction Trade Murabaha deals a year against a
-        SAR 250M order book, leading one direct report and partnering with 40+ colleagues
-        across Sales, Credit, Finance, Collections, Data and Engineering. Cut order
-        processing from two days to three hours and deal turnaround by 50%, freeing
-        capacity equivalent to three full-time roles. Designed the import order management
-        system behind cross-border fulfillment, led the migration of deal processing from
-        Zoho CRM to Grist, and built AI tools including a credit-limit calculator covering
-        200+ clients.
-      </p>
+      <ul class="points">
+        <li>Own procure-to-pay for 800+ Construction Trade Murabaha deals a year against a SAR 250M order book, leading one direct report and partnering with 40+ colleagues across Sales, Credit, Finance, Collections, Data and Engineering.</li>
+        <li>Cut order processing from two days to three hours and deal turnaround by 50%, freeing capacity equivalent to three full-time roles.</li>
+        <li>Designed an import order management system for cross-border fulfillment, reducing documentation errors by 20% and raising processed shipment volume by 33%.</li>
+        <li>Authored 6+ SOPs in Notion, supported by Miro process flowcharts, reducing process errors by 25%.</li>
+        <li>Led the migration of deal processing from Zoho CRM to Grist, managing cutover with IT, Data and Development teams.</li>
+        <li>Built AI tools with Claude, ChatGPT, Gemini and Lovable, including a credit-limit calculator covering 200+ clients and an invoice reconciliation tool.</li>
+        <li>Own the operations and credit-risk improvement backlog in Linear, from business requirements through to delivery.</li>
+      </ul>
       <ul class="track">
         <li><span class="r">Process Improvement Specialist</span> <span class="d">Jul 2025 — Present</span></li>
         <li><span class="r">Supply Chain Operations Analyst</span> <span class="d">May 2025 — Jul 2025</span></li>
@@ -699,38 +714,43 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
     <li>
       <div class="when">Jul 2023 — Nov 2024</div>
-      <h3>Supply Chain Specialist, Purchasing &amp; Logistics <span class="at">· DCP Saudi Co.</span></h3>
+      <h3>Supply Chain Specialist, Purchasing &amp; Logistics</h3>
+      <div class="org">DCP Saudi Co.</div>
       <div class="place">Riyadh, Saudi Arabia — construction chemicals and building materials, USD 450M+ annual turnover</div>
-      <p class="blurb">
-        Delivered USD 2–3M in savings — 10–15% of annual spend — by running the S&amp;OP
-        cycle to align demand forecasting and inventory planning, across a USD 20M
-        purchasing portfolio in SAP MM and 50+ suppliers in ten countries. Improved
-        delivery execution by 15–20%.
-      </p>
+      <ul class="points">
+        <li>Delivered USD 2–3M in savings, 10–15% of annual spend, by running the S&amp;OP cycle to align demand forecasting and inventory planning.</li>
+        <li>Improved delivery execution by 15–20% through S&amp;OP-based planning and shipment follow-up.</li>
+        <li>Managed a USD 20M annual purchasing portfolio in SAP MM, covering purchase orders and inventory control.</li>
+        <li>Oversaw vendor performance and sourcing for 50+ local and international suppliers across ten countries.</li>
+        <li>Cleared GCC and African air, sea and land shipments end to end, preparing ZATCA-compliant documentation including SABER, Fasah and certificates of origin.</li>
+      </ul>
     </li>
 
     <li>
       <div class="when">Dec 2021 — Jul 2023</div>
-      <h3>Buyer, Purchasing &amp; Supply Chain Operations <span class="at">· Thrasio</span></h3>
+      <h3>Buyer, Purchasing &amp; Supply Chain Operations</h3>
+      <div class="org">Thrasio</div>
       <div class="place">Walpole, Massachusetts, USA — consumer goods aggregator scaling Amazon marketplace brands</div>
-      <p class="blurb">
-        Managed USD 500M+ of NetSuite purchase orders across 500+ SKUs and six markets,
-        cutting procurement lead times by up to 25%. Primary liaison for 40+ global
-        suppliers, and led the Long Inventory Project across 100 brands and USD 38M
-        of inventory.
-      </p>
+      <ul class="points">
+        <li>Reduced procurement lead times by up to 25% while managing USD 500M+ of NetSuite purchase orders across 500+ SKUs.</li>
+        <li>Ran purchasing across six markets: the US, Canada, the UK, the EU, Australia and Japan.</li>
+        <li>Served as primary liaison for 40+ global suppliers within a 25+ member Supply Chain Operations team.</li>
+        <li>Led the Long Inventory Project across 100 brands and USD 38M of inventory, replenishing and liquidating excess stock.</li>
+      </ul>
     </li>
 
     <li>
       <div class="when">Dec 2019 — Dec 2021</div>
-      <h3>Assistant Manager, Imports &amp; Foreign Procurement <span class="at">· Lucky Cement</span></h3>
+      <h3>Assistant Manager, Imports &amp; Foreign Procurement</h3>
+      <div class="org">Lucky Cement</div>
       <div class="place">Karachi, Pakistan — cement manufacturer and exporter, ~USD 1.6B annual turnover</div>
-      <p class="blurb">
-        Cut PR-to-PO cycle time by 25% and improved delivery timelines by 30% managing
-        procurement for imported plant machinery and spares worth over PKR 100 million.
-        Built a foreign supplier base of 100+ vendors across ten countries and led
-        procurement for commissioning the 7,500 TPD ninth production line.
-      </p>
+      <ul class="points">
+        <li>Cut PR-to-PO cycle time by 25% and improved delivery timelines by 30%.</li>
+        <li>Managed procurement and logistics for imported plant machinery and spares worth over PKR 100 million.</li>
+        <li>Built a foreign supplier base of 100+ vendors across ten countries.</li>
+        <li>Achieved 5–8% cost savings across assigned categories by streamlining vendor management and purchase feasibility checks.</li>
+        <li>Led procurement for commissioning the 7,500 TPD ninth production line, coordinating global sourcing, trade finance (L/C, T/T, CAD) and freight.</li>
+      </ul>
       <ul class="track">
         <li><span class="r">Assistant Manager, Imports &amp; Foreign Procurement</span> <span class="d">Jan 2021 — Dec 2021</span></li>
         <li><span class="r">Management Trainee, Supply Chain</span> <span class="d">Dec 2019 — Dec 2020</span></li>
