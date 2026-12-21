@@ -20,11 +20,12 @@ ask me first.
   scrapers cannot read base64. It repeats the name, kicker and portrait from the
   top of the page, so if any of those change it must be regenerated or the
   preview will quietly keep showing the old version.
-- README.md, CLAUDE.md — not rendered as part of the site, but still publicly
-  served. Anything in the repo root is fetchable at
-  jazibali96.github.io/<filename>; both of these return HTTP 200 as
-  text/markdown. Treat their contents as public.
-- .gitignore — the exception: GitHub Pages does not serve dotfiles, so it 404s.
+- README.md, CLAUDE.md, .gitignore — served publicly, but not part of the
+  rendered page. The repo is public, so all three are readable by anyone. The
+  first two are also served by Pages at jazibali96.github.io/<filename> and
+  return HTTP 200 as text/markdown; .gitignore 404s there because Pages skips
+  dotfiles, but it is still public at raw.githubusercontent.com. Treat the
+  contents of all three as published.
 
 Every file except preview.jpg is hand-written and safe to edit directly.
 preview.jpg is the one generated file: it was produced by rendering a throwaway
