@@ -78,5 +78,6 @@ Good: "Add tools section"
 Bad: "Added tools section and fixed some spacing issues."
 
 ## Working style
-Show me the diff before applying anything. If I reject a change, do not try a
+Make requested changes directly and push them — do not ask before each
+change. Afterwards, say what changed. If I reject a change, do not try a
 variation of it — ask what I actually want instead.
