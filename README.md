@@ -2,7 +2,7 @@
 
 Personal site for **Muhammad Jazib Ali** — operational excellence and supply chain, Riyadh.
 
-**Live at [jazibali96.github.io](https://jazibali96.github.io)**
+**Live at [jazibali96.github.io/day1](https://jazibali96.github.io/day1/)**
 
 ## What it is
 
@@ -20,7 +20,8 @@ makes no external requests and works offline.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The site |
+| `day1/index.html` | The site, at its official address |
+| `index.html` | Identical copy, served at the root address |
 | `preview.jpg` | 1200×630 card shown when the link is shared (Open Graph) |
 
 Dark for every visitor. A light palette is defined under
