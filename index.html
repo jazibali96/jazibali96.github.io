@@ -758,6 +758,94 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   }
   .topbar .tools-btn { grid-column: 1; justify-self: start; }
 }
+
+/* ─────────────────────────  print / save as PDF  ─────────────────────────
+   dark text on white, skills always shown after the career section,
+   contact buttons replaced by the addresses they link to. positioning and
+   wide letter-spacing are dropped so the PDF's text reads in order. */
+@page { size: A4; margin: 11mm 14mm; }
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --surface: transparent; --surface-2: transparent; --tool-bg: transparent;
+    --ink: #1a1713; --ink-2: #3b352d; --ink-3: #5f574b;
+    --rule: #cfc8bc; --rule-2: #e0dace;
+    --accent: #b4643a; --accent-ink: #8f4a27; --teal: #2f6a5e;
+    --ring: #e0dace; --shadow: none;
+  }
+  html { font-size: 11.6px; }
+  body { min-height: 0; padding: 0; background: #fff; font-size: 12.2px; line-height: 1.45; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body::after, .card::before, .portrait::before, .timeline::before,
+  .timeline > li::before, .timeline > li.now::after, .points li::before,
+  .tools-btn, .vh, .rule-orn, .closing .actions, .closing .phone, .updated { display: none; }
+
+  .card {
+    display: flex; flex-direction: column;
+    max-width: none; min-height: 0; padding: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .layout, .content { display: contents; }
+  .rail { display: block; }
+  .card, .rail, .hero, .portrait, .topbar, .timeline, .timeline > li, .points li, .sg-list li { position: static; }
+  .topbar { order: 6; }
+  .layout .content > .closing { order: 7; }
+  h2, .when, .kicker, .stat .cap, .tools-panel::before { letter-spacing: .04em; }
+
+  .portrait { width: 66px; height: 66px; margin-bottom: .5rem; }
+  .portrait img { box-shadow: none; }
+  h1 { font-size: 2.3rem; background: none; color: var(--ink); }
+  .kicker .nw:first-child, .kicker .nw:first-child + .dot { display: inline; }
+  .status { flex-direction: row; margin-top: .6rem; }
+  .actions { gap: .2rem 1.4rem; margin-top: .6rem; }
+  .btn { min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 0; letter-spacing: 0; }
+  .btn::after { content: attr(data-print); font-size: .82rem; font-weight: 400; }
+  .phone { margin: .15rem 0 0; }
+  .phone a { padding: 0; }
+
+  .layout .stats { grid-template-columns: repeat(3, 1fr); gap: 0; margin: .9rem 0; background: none; }
+  .stat { padding: .6rem; background: none; }
+  .stat + .stat { border-left: 1px solid var(--rule-2); }
+  p { margin-bottom: .6rem; }
+  .lead { font-size: inherit; }
+
+  h2, .content > h2:first-of-type { margin: 1.1rem 0 .55rem; color: var(--accent-ink); }
+  h2, h3, .when, .org, .place, .sg-label { break-after: avoid; }
+  .points li, .track, .certs li, .sgroup, .stats, .closing { break-inside: avoid; }
+  .timeline > li { padding: 0 0 .95rem; }
+  .logo { width: 22px; height: 22px; padding: 2px; border-radius: 5px; }
+  .org, .place { margin-top: .2rem; }
+  .points { margin-top: .35rem; padding-left: 1.5rem; list-style: disc; }
+  .points li { margin-bottom: .12rem; padding-left: 0; line-height: 1.42; }
+  .points li::marker { color: var(--accent); }
+  .track { margin-top: .6rem; padding: .1rem 0 .1rem 1rem; }
+  .track li { padding: .1rem 0; }
+  .certs li { padding: .28rem 0; }
+
+  .topbar { display: block; margin: 1.1rem 0 0; }
+  .tools-panel, #tools-toggle:checked ~ .tools-panel { max-height: none; opacity: 1; margin: 0; overflow: visible; }
+  .tools-panel::before {
+    content: "Skills & Tools";
+    display: block; margin-bottom: .5rem;
+    font-size: .69rem; font-weight: 600;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .tools-panel .inner { padding: 0; border: 0; }
+  .sgroup, .sgroup:first-child, .sgroup:last-child { padding: .2rem 0; border: 0; }
+  .sg-label { margin-bottom: .1rem; color: var(--ink); }
+  .sg-list, .chips { display: block; }
+  .sg-list li, .chip {
+    display: inline; margin: 0; padding: 0; border: 0;
+    font-size: .8rem; line-height: 1.5; white-space: normal;
+  }
+  .sg-list li::before { display: none; }
+  .sg-list li:not(:last-child)::after, .chip:not(:last-child)::after { content: " · "; color: var(--ink-3); }
+
+  .closing { margin-top: .8rem; padding-top: .7rem; }
+  .closing-line { font-size: 1.05rem; }
+}
 </style>
 </head>
 <body>
@@ -859,8 +947,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
       <span class="status-note">3+ years of Saudi work experience</span>
     </p>
     <p class="actions">
-      <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com">Email</a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96">LinkedIn</a>
+      <a class="btn btn-solid" href="mailto:mjaziib.ali@gmail.com" data-print="mjaziib.ali@gmail.com">Email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/jazib96" data-print="linkedin.com/in/jazib96">LinkedIn</a>
     </p>
     <p class="phone"><a href="tel:+966549382983">+966 54 938 2983</a></p>
   </header>
