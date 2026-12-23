@@ -78,6 +78,8 @@ Good: "Add tools section"
 Bad: "Added tools section and fixed some spacing issues."
 
 ## Working style
-Make requested changes directly and push them — do not ask before each
-change. Afterwards, say what changed. If I reject a change, do not try a
+Never commit or push to `main` directly. Make each requested change on a new
+branch, push it and open a pull request — do not ask before each one.
+Afterwards, say what changed and give me the option to merge. Merge only when I
+say so for that pull request. If I reject a change, do not try a
 variation of it — ask what I actually want instead.
