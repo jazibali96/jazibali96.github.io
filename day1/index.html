@@ -629,14 +629,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .btn-line:hover { background-color: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
 
 .phone {
-  margin: .8rem 0 0;
+  margin: .1rem 0 -.7rem;
   text-align: center;
   font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
   font-size: .82rem;
   letter-spacing: .03em;
   font-variant-numeric: tabular-nums;
 }
-.phone a { color: var(--ink-2); background-image: none; }
+.phone a {
+  display: inline-block;
+  padding: .7rem 1rem; /* 44px+ tap area; .phone margins offset it */
+  color: var(--ink-2); background-image: none;
+}
 .phone a:hover { color: var(--accent-ink); }
 
 /* ─────────────────────────  closing  ───────────────────────── */
