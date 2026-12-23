@@ -7,8 +7,8 @@ Personal site for **Muhammad Jazib Ali** — operational excellence and supply c
 ## What it is
 
 A single-page professional profile: short intro, headline figures, experience
-timeline with role progressions, certifications, and two collapsible panels in
-the header for skills/tools and contact details. The panels are CSS-only —
+timeline with role progressions, certifications, and a collapsible panel in
+the header for skills/tools. The panel is CSS-only —
 a hidden checkbox plus a `<label>`, opened by `#tools-toggle:checked ~ .tools-panel`.
 No `<details>` element and no JavaScript anywhere on the page.
 
