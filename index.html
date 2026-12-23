@@ -447,6 +447,12 @@ h3 {
   border-top: 1px solid var(--rule-2);
 }
 .certs li:first-child { border-top: 0; padding-top: .1rem; }
+/* languages: level sits in a fixed column, every row spaced the same */
+.certs.langs li {
+  display: grid; grid-template-columns: 5rem 1fr;
+  padding: .3rem 0;
+  border-top: 0;
+}
 .c-name { font-size: .99rem; line-height: 1.45; }
 .c-meta {
   font-family: ui-sans-serif, -apple-system, system-ui, sans-serif;
@@ -1002,7 +1008,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   </ul>
 
   <h2 class="certs-head">Languages</h2>
-  <ul class="certs">
+  <ul class="certs langs">
     <li><span class="c-name">English</span> <span class="c-meta">Professional working</span></li>
     <li><span class="c-name">Urdu</span> <span class="c-meta">Native</span></li>
   </ul>
