@@ -10,6 +10,9 @@ ask me first.
 
 ## Layout
 - index.html — the entire site, at the repo root
+- day1/index.html — an identical copy, served at jazibali96.github.io/day1/.
+  This is the official address: the canonical link and og:url in both files
+  point to it. Make every page edit in both files so they stay identical.
 - There is no separate stylesheet. All CSS is in one inline `<style>` block
   inside index.html.
 - The portrait is not a separate file either. It is embedded in index.html as a
