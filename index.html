@@ -718,6 +718,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .content .rule-orn { display: none; }
   .rail .status { flex-direction: column; }
   .rail .status-sep { display: none; }
+  .kicker .nw:first-child { display: block; }
+  .kicker .nw:first-child + .dot { display: none; }
   .content > h2:first-of-type { margin-top: 2.5rem; }
 }
 /* only stick when the rail fits on screen */
@@ -733,6 +735,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     border-radius: 0; border-left: 0; border-right: 0;
     min-height: 100vh;
   }
+  /* fixed line breaks, so no separator is left hanging */
+  .kicker .nw:first-child { display: block; }
+  .kicker .nw:first-child + .dot { display: none; }
+  .status { flex-direction: column; }
+  .status-sep { display: none; }
   .stats { grid-template-columns: 1fr; }
   .stat { padding: .95rem .9rem 1rem; }
   .track li { flex-direction: column; gap: .08rem; }
